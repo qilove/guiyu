@@ -1,0 +1,115 @@
+/*!* Element UI 风格 Toast - 强力覆盖 *!*/
+/*ion-toast.element-toast {*/
+/*  --border-radius: 8px;*/
+/*  --max-width: 90%;*/
+/*  --min-width: 300px;*/
+/*  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);*/
+/*  --button-color: currentColor;*/
+/*  font-size: 14px;*/
+/*  font-weight: 400;*/
+/*}*/
+
+/*ion-toast.element-toast::part(container) {*/
+/*  border-left: 4px solid transparent;*/
+/*  padding: 12px 16px;*/
+/*  background: var(--background);*/
+/*  color: var(--color);*/
+/*  border-radius: 8px;*/
+/*  box-shadow: var(--box-shadow);*/
+/*}*/
+
+/*ion-toast.element-toast.toast-success::part(container) {*/
+/*  --background: #f0f9eb;*/
+/*  --color: #67c23a;*/
+/*  border-left-color: #67c23a;*/
+/*}*/
+
+/*ion-toast.element-toast.toast-warning::part(container) {*/
+/*  --background: #fdf6ec;*/
+/*  --color: #e6a23c;*/
+/*  border-left-color: #e6a23c;*/
+/*}*/
+
+/*ion-toast.element-toast.toast-error::part(container) {*/
+/*  --background: #fef0f0;*/
+/*  --color: #f56c6c;*/
+/*  border-left-color: #f56c6c;*/
+/*}*/
+
+/*!* 深色模式 *!*/
+/*@media (prefers-color-scheme: dark) {*/
+/*  ion-toast.element-toast.toast-success::part(container) {*/
+/*    --background: #1f2d1f;*/
+/*    --color: #85ce61;*/
+/*    border-left-color: #85ce61;*/
+/*  }*/
+
+/*  ion-toast.element-toast.toast-warning::part(container) {*/
+/*    --background: #2b2b1f;*/
+/*    --color: #ffb74d;*/
+/*    border-left-color: #ffb74d;*/
+/*  }*/
+
+/*  ion-toast.element-toast.toast-error::part(container) {*/
+/*    --background: #2b1f1f;*/
+/*    --color: #ff8a8a;*/
+/*    border-left-color: #ff8a8a;*/
+/*  }*/
+/*}*/
+/* 隐藏滚动条，但保留滚动功能 */
+/* 隐藏滚动条，保留滚动功能 */
+* {
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* IE/Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none;              /* Chrome, Safari, Edge */
+}
+/* 在 theme/variables.css 或全局样式中添加 */
+:root {
+  --toast-top-offset: max(20px, env(safe-area-inset-top));
+}
+
+/* 针对不同设备的适配 */
+@supports (padding-top: env(safe-area-inset-top)) {
+  :root {
+    --toast-top-offset: calc(env(safe-area-inset-top) + 8px);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* iOS / 刘海屏：与 Ionic 配合的全局安全区（index.html 已设 viewport-fit=cover） */
+/* -------------------------------------------------------------------------- */
+html {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+}
+
+ion-app {
+  height: 100%;
+}
+
+/* 与 @ionic/vue/css/palettes/dark.system.css 配合：暗色模式下避免页面与 Ionic 变量脱节 */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: var(--ion-background-color);
+    color: var(--ion-text-color);
+  }
+}
+
+/* iPhone X 及以上特殊处理 */
+@media only screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3),
+only screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2),
+only screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3),
+only screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3),
+only screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3),
+only screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) {
+  :root {
+    --toast-top-offset: 47px;
+  }
+}
